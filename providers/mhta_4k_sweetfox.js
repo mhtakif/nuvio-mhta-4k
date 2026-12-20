@@ -21,22 +21,20 @@ var __async = (__this, __arguments, generator) => {
 var cheerio = require("cheerio");
 var ACTIVE_SOURCES = [
   {
-    "id": "flyflix:flyflix.app",
-    "name": "Flyflix",
-    "family": "flyflix",
-    "baseUrl": "https://flyflix.app/",
+    "id": "sweetfox:sweetfox.st",
+    "name": "SweetFox",
+    "family": "sixty-seven-movies",
+    "baseUrl": "https://111flix.net/",
     "autoPlayerKind": null,
     "autoPlayerTemplate": null,
-    "cachedPlayerUrl": "https://player.cinezo.live",
-    "needsTmdbTitle": false,
-    "defaultEnabled": false,
-    "nuvioScore": 0,
-    "calibrationSummary": "0/4 OK \xB7 837 ms \xB7 - \xB7 Sabit U\xE7 \xB7 TMDB:Atla \xB7 Puan:0",
-    "speedMBps": 3.5,
-    "latencyMs": 789
+    "defaultEnabled": true,
+    "nuvioScore": -1,
+    "calibrationSummary": "",
+    "speedMBps": 2.7,
+    "latencyMs": 986
   }
 ];
-var MIN_HEIGHT = 1440;
+var MIN_HEIGHT = 2160;
 var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 var PUBLIC_TMDB_FALLBACK = "439c478a771f35c05022f9feabcca01c";
 function getTmdbKey() {
@@ -151,10 +149,10 @@ function formatStreamTitle(provider, qTag, resLabel, bw, codecs, vRange, lang, e
   var tech = [resLabel || qTag || "4K"].concat(ch);
   if (bw > 0) tech.push((bw / 1e6).toFixed(1) + " Mbps");
   return [
-    (provider || "FMHY") + " | " + (qTag || "4K") + " | " + (extraTag || "Ak\u0131\u015F"),
+    (provider || "MHTA") + " | " + (qTag || "4K") + " | " + (extraTag || "Ak\u0131\u015F"),
     mediaTitle ? "\u{1F3AC} " + mediaTitle + (mediaYear ? " \xB7 " + mediaYear : "") : "\u{1F3AC} TMDB " + (media && media.tmdbId || ""),
     "\u{1F39E}\uFE0F " + tech.join(" \xB7 ") + " | \u{1F3A7} " + audio,
-    "\u{1F310} " + (provider || "FMHY") + " \xB7 " + String(lang || "en").toUpperCase()
+    "\u{1F310} " + (provider || "MHTA") + " \xB7 " + String(lang || "en").toUpperCase()
   ].join("\n");
 }
 function parseDeclaredHeight(q) {
@@ -186,7 +184,7 @@ function verifyAndKeep4k(candidate, isMovie, media) {
       var cTag = candidate.containerTag || "MKV/MP4";
       var richDirectTitle = formatStreamTitle(candidate.provider, qTag, rLbl, candidate.knownBw || 0, candidate.knownCodec || "", candidate.knownHdr || "", candidate.language, cTag + " \xB7 G\xF6m\xFCl\xFC Ses", media);
       return {
-        name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag + " | \u{1F310} " + cTag,
+        name: "\u{1F7E2} " + (candidate.provider || "MHTA") + " | " + qTag + " | \u{1F310} " + cTag,
         title: richDirectTitle,
         description: richDirectTitle,
         size: richDirectTitle,
@@ -206,7 +204,7 @@ function verifyAndKeep4k(candidate, isMovie, media) {
       var rLblFast = candidate.knownW && candidate.knownH ? candidate.knownW + "x" + candidate.knownH : declH + "p";
       var richFastTitle = formatStreamTitle(candidate.provider, qTagFast, rLblFast, candidate.knownBw || 0, candidate.knownCodec || "", candidate.knownHdr || "", candidate.language, "HLS", media);
       return {
-        name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTagFast + " | \u{1F310} HLS",
+        name: "\u{1F7E2} " + (candidate.provider || "MHTA") + " | " + qTagFast + " | \u{1F310} HLS",
         title: richFastTitle,
         description: richFastTitle,
         size: richFastTitle,
@@ -279,7 +277,7 @@ function verifyAndKeep4k(candidate, isMovie, media) {
         var finalPlayUrl = hasExternalAudio ? masterUrl : bestUrl;
         var richHlsTitle = formatStreamTitle(candidate.provider, qTag2, resLabel, bestBw, bestCodecs, bestVr, candidate.language, hasExternalAudio ? "HLS \xB7 Ayr\u0131 Ses" : "HLS \xB7 G\xF6m\xFCl\xFC Ses", media);
         return {
-          name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag2 + " | \u{1F310} HLS",
+          name: "\u{1F7E2} " + (candidate.provider || "MHTA") + " | " + qTag2 + " | \u{1F310} HLS",
           title: richHlsTitle,
           description: richHlsTitle,
           size: richHlsTitle,
@@ -308,7 +306,7 @@ function verifyAndKeep4k(candidate, isMovie, media) {
         var qTag3 = qualityBadge(0, declH);
         var richSingleHlsTitle = formatStreamTitle(candidate.provider, qTag3, declH + "p", 0, "", "", candidate.language, "HLS", media);
         return {
-          name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag3 + " | \u{1F310} HLS",
+          name: "\u{1F7E2} " + (candidate.provider || "MHTA") + " | " + qTag3 + " | \u{1F310} HLS",
           title: richSingleHlsTitle,
           description: richSingleHlsTitle,
           size: richSingleHlsTitle,
@@ -483,9 +481,8 @@ function dispatchHostPlayer(kind, src, media, playerUrl, season, episode) {
     return [];
   });
 }
-function runFlyflix(src, media, season, episode) {
+function runArrowTvOr67Movies(src, media, season, episode) {
   return __async(this, null, function* () {
-    var suffix = media.type === "movie" ? String(media.tmdbId) : media.tmdbId + "/" + (season || 1) + "/" + (episode || 1);
     if (src.cachedApiUrl) {
       var mpFast = media.type === "movie" ? "movie/" + media.tmdbId : "tv/" + media.tmdbId + "/" + (season || 1) + "/" + (episode || 1);
       var refFast = src.cachedPlayerUrl ? src.cachedPlayerUrl.replace(/\/+$/, "") + "/" : src.baseUrl;
@@ -495,23 +492,38 @@ function runFlyflix(src, media, season, episode) {
       if (fastOut.length > 0) return fastOut;
     }
     if (typeof cheerio === "undefined") return [];
-    var home = yield fetchText(src.baseUrl);
-    if (!home) return [];
-    var sm = home.match(/<script[^>]+type=["']module["'][^>]+src=["']([^"']+)["']/i);
-    if (!sm) return [];
-    var js = yield fetchText(new URL(sm[1], src.baseUrl).href, { Referer: src.baseUrl });
-    if (!js) return [];
-    var suffix = media.type === "movie" ? String(media.tmdbId) : media.tmdbId + "/" + (season || 1) + "/" + (episode || 1);
-    var tasks = [];
-    ["vidbolt", "cinezo", "vidlove"].forEach(function(key) {
-      if (js.indexOf('{id:"' + key + '"') === -1) return;
-      var pm = js.match(new RegExp('case"' + key + '":return [\\w$]+==="movie"\\?`(https://[^`$]+/)\\$\\{[\\w$]+\\}`:`(https://[^`$]+/)\\$\\{[\\w$]+\\}/\\$\\{[\\w$]+\\}/\\$\\{[\\w$]+\\}`'));
-      if (pm) {
-        var pUrl = (media.type === "movie" ? pm[1] : pm[2]) + suffix;
-        tasks.push(dispatchHostPlayer(key, src, media, pUrl, season, episode));
-      }
+    var watchPath = src.family === "sixty-seven-movies" ? "/watch/" + (media.type === "movie" ? "movie/" + media.tmdbId : "tv/" + media.tmdbId + "/" + (season || 1) + "/" + (episode || 1)) : "/watch/" + media.type + "/" + media.tmdbId + (media.type === "tv" ? "?season=" + (season || 1) + "&episode=" + (episode || 1) : "");
+    var watchUrl = new URL(watchPath, src.baseUrl).href;
+    var html = yield fetchText(watchUrl);
+    if (!html) return [];
+    var $ = cheerio.load(html);
+    var scripts = [];
+    $("script[src]").each(function() {
+      var u = $(this).attr("src");
+      if (u) scripts.push(u);
     });
-    var res = yield allSettled(tasks);
+    scripts.reverse();
+    var suffix = media.type === "movie" ? String(media.tmdbId) : media.tmdbId + "/" + (season || 1) + "/" + (episode || 1);
+    var players = [];
+    for (var i = 0; i < Math.min(10, scripts.length); i++) {
+      var js = yield fetchText(new URL(scripts[i], watchUrl).href, { Referer: watchUrl });
+      if (!js) continue;
+      if (src.family === "sixty-seven-movies") {
+        ["vidlove", "cinezo"].forEach(function(k) {
+          if (js.indexOf('{key:"' + k + '"') === -1) return;
+          var pm = js.match(new RegExp('case"' + k + '":(?:default:)?return"tv"===[^?]+\\?"(https://[^"/]+/(?:embed/)?tv/)"[^;]+?:"(https://[^"/]+/(?:embed/)?movie/)"'));
+          if (pm) players.push({ kind: k, url: (media.type === "movie" ? pm[2] : pm[1]) + suffix });
+        });
+      } else {
+        var re1 = new RegExp('\\{key:"(vidlove|cinezo|vidbolt)",label:"[^"]+",url:[^=]+=>`(https://[^`]+/' + media.type + "/)\\$\\{", "g");
+        var m1;
+        while ((m1 = re1.exec(js)) !== null) players.push({ kind: m1[1], url: m1[2] + suffix });
+      }
+      if (players.length > 0) break;
+    }
+    var res = yield allSettled(players.map(function(p) {
+      return dispatchHostPlayer(p.kind, src, media, p.url, season, episode);
+    }));
     var out = [];
     res.forEach(function(r) {
       if (r.status === "fulfilled" && r.value) out = out.concat(r.value);
@@ -522,8 +534,9 @@ function runFlyflix(src, media, season, episode) {
 function runSource(src, media, season, episode) {
   return __async(this, null, function* () {
     switch (src.family) {
-      case "flyflix":
-        return runFlyflix(src, media, season, episode);
+      case "arrowtv":
+      case "sixty-seven-movies":
+        return runArrowTvOr67Movies(src, media, season, episode);
       default:
         return [];
     }

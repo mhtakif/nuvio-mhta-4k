@@ -32,10 +32,10 @@ var ACTIVE_SOURCES = [
     "nuvioScore": 0,
     "calibrationSummary": "0/5 OK \xB7 156 ms \xB7 - \xB7 Dinamik \xB7 TMDB:Atla \xB7 Puan:0",
     "speedMBps": 4.1,
-    "latencyMs": 475
+    "latencyMs": 434
   }
 ];
-var MIN_HEIGHT = 1440;
+var MIN_HEIGHT = 2160;
 var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 var PUBLIC_TMDB_FALLBACK = "439c478a771f35c05022f9feabcca01c";
 function getTmdbKey() {
@@ -150,10 +150,10 @@ function formatStreamTitle(provider, qTag, resLabel, bw, codecs, vRange, lang, e
   var tech = [resLabel || qTag || "4K"].concat(ch);
   if (bw > 0) tech.push((bw / 1e6).toFixed(1) + " Mbps");
   return [
-    (provider || "FMHY") + " | " + (qTag || "4K") + " | " + (extraTag || "Ak\u0131\u015F"),
+    (provider || "MHTA") + " | " + (qTag || "4K") + " | " + (extraTag || "Ak\u0131\u015F"),
     mediaTitle ? "\u{1F3AC} " + mediaTitle + (mediaYear ? " \xB7 " + mediaYear : "") : "\u{1F3AC} TMDB " + (media && media.tmdbId || ""),
     "\u{1F39E}\uFE0F " + tech.join(" \xB7 ") + " | \u{1F3A7} " + audio,
-    "\u{1F310} " + (provider || "FMHY") + " \xB7 " + String(lang || "en").toUpperCase()
+    "\u{1F310} " + (provider || "MHTA") + " \xB7 " + String(lang || "en").toUpperCase()
   ].join("\n");
 }
 function parseDeclaredHeight(q) {
@@ -185,7 +185,7 @@ function verifyAndKeep4k(candidate, isMovie, media) {
       var cTag = candidate.containerTag || "MKV/MP4";
       var richDirectTitle = formatStreamTitle(candidate.provider, qTag, rLbl, candidate.knownBw || 0, candidate.knownCodec || "", candidate.knownHdr || "", candidate.language, cTag + " \xB7 G\xF6m\xFCl\xFC Ses", media);
       return {
-        name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag + " | \u{1F310} " + cTag,
+        name: "\u{1F7E2} " + (candidate.provider || "MHTA") + " | " + qTag + " | \u{1F310} " + cTag,
         title: richDirectTitle,
         description: richDirectTitle,
         size: richDirectTitle,
@@ -205,7 +205,7 @@ function verifyAndKeep4k(candidate, isMovie, media) {
       var rLblFast = candidate.knownW && candidate.knownH ? candidate.knownW + "x" + candidate.knownH : declH + "p";
       var richFastTitle = formatStreamTitle(candidate.provider, qTagFast, rLblFast, candidate.knownBw || 0, candidate.knownCodec || "", candidate.knownHdr || "", candidate.language, "HLS", media);
       return {
-        name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTagFast + " | \u{1F310} HLS",
+        name: "\u{1F7E2} " + (candidate.provider || "MHTA") + " | " + qTagFast + " | \u{1F310} HLS",
         title: richFastTitle,
         description: richFastTitle,
         size: richFastTitle,
@@ -278,7 +278,7 @@ function verifyAndKeep4k(candidate, isMovie, media) {
         var finalPlayUrl = hasExternalAudio ? masterUrl : bestUrl;
         var richHlsTitle = formatStreamTitle(candidate.provider, qTag2, resLabel, bestBw, bestCodecs, bestVr, candidate.language, hasExternalAudio ? "HLS \xB7 Ayr\u0131 Ses" : "HLS \xB7 G\xF6m\xFCl\xFC Ses", media);
         return {
-          name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag2 + " | \u{1F310} HLS",
+          name: "\u{1F7E2} " + (candidate.provider || "MHTA") + " | " + qTag2 + " | \u{1F310} HLS",
           title: richHlsTitle,
           description: richHlsTitle,
           size: richHlsTitle,
@@ -307,7 +307,7 @@ function verifyAndKeep4k(candidate, isMovie, media) {
         var qTag3 = qualityBadge(0, declH);
         var richSingleHlsTitle = formatStreamTitle(candidate.provider, qTag3, declH + "p", 0, "", "", candidate.language, "HLS", media);
         return {
-          name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag3 + " | \u{1F310} HLS",
+          name: "\u{1F7E2} " + (candidate.provider || "MHTA") + " | " + qTag3 + " | \u{1F310} HLS",
           title: richSingleHlsTitle,
           description: richSingleHlsTitle,
           size: richSingleHlsTitle,
