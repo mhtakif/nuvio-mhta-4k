@@ -20,7 +20,7 @@ var __async = (__this, __arguments, generator) => {
 };
 var PROVIDER_NAME = "Cuebox";
 var SITE_BASE_URL = "https://cuebox.tv/";
-var MIN_HEIGHT = 2160;
+var MIN_HEIGHT = 1440;
 var NEEDS_TMDB = false;
 var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 var PUBLIC_TMDB_FALLBACK = "439c478a771f35c05022f9feabcca01c";
@@ -108,7 +108,7 @@ function verifyAndFormat(candidate, isMovie, media) {
       if (declH > 0 && declH < MIN_HEIGHT) return null;
       var qTag = qualityBadge(0, declH || 2160);
       var cTag = candidate.containerTag || "MKV";
-      var richTitle = formatRichStreamTitle(PROVIDER_NAME, qTag, cTag, "G\xF6m\xFCl\xFC Ses", "EN", media);
+      var richTitle = formatRichStreamTitle(PROVIDER_NAME, qTag, cTag, "G\xF6m\xFCl\xFC Ses", candidate.language || "EN", media, candidate);
       return {
         name: "\u{1F7E2} " + PROVIDER_NAME + " | " + qTag + " | \u{1F310} " + cTag,
         title: richTitle,
@@ -162,7 +162,7 @@ function verifyAndFormat(candidate, isMovie, media) {
       if (isMaster) {
         if (!bestUrl) return null;
         var q2 = qualityBadge(bestW, bestH);
-        var richTitle = formatRichStreamTitle(PROVIDER_NAME, q2, bestW + "x" + bestH + " \xB7 HLS", hasExtAudio ? "Ayr\u0131 Ses" : "G\xF6m\xFCl\xFC Ses", "EN", media);
+        var richTitle = formatRichStreamTitle(PROVIDER_NAME, q2, bestW + "x" + bestH + " \xB7 HLS", hasExtAudio ? "Ayr\u0131 Ses" : "G\xF6m\xFCl\xFC Ses", candidate.language || "EN", media, candidate);
         return {
           name: "\u{1F7E2} " + PROVIDER_NAME + " | " + q2 + " | \u{1F310} HLS",
           title: richTitle,
@@ -191,7 +191,7 @@ function verifyAndFormat(candidate, isMovie, media) {
           if (cnt > 0 && tot < 1200) return null;
         }
         var q3 = qualityBadge(0, declH);
-        var richTitle = formatRichStreamTitle(PROVIDER_NAME, q3, q3 + " \xB7 HLS", "Ses", "EN", media);
+        var richTitle = formatRichStreamTitle(PROVIDER_NAME, q3, q3 + " \xB7 HLS", "Ses", candidate.language || "EN", media, candidate);
         return {
           name: "\u{1F7E2} " + PROVIDER_NAME + " | " + q3 + " | \u{1F310} HLS",
           title: richTitle,
@@ -214,14 +214,32 @@ function verifyAndFormat(candidate, isMovie, media) {
     return null;
   });
 }
-function formatRichStreamTitle(provider, quality, format, audio, language, media) {
+function verifiedCandidateDetails(candidate) {
+  var details = [];
+  if (candidate && candidate.sourceName) details.push("\u{1F6F0}\uFE0F " + candidate.sourceName);
+  if (candidate && candidate.sourceTitle && candidate.sourceTitle !== candidate.sourceName) details.push("\u2139\uFE0F " + candidate.sourceTitle);
+  if (candidate && candidate.fileLabel) details.push("\u{1F4C4} " + candidate.fileLabel);
+  if (candidate && candidate.containerTag) details.push("\u{1F4E6} " + candidate.containerTag);
+  if (candidate && candidate.codecName) details.push("\u{1F3A5} " + candidate.codecName);
+  if (candidate && candidate.hdr) details.push("\u2728 " + candidate.hdr);
+  if (candidate && candidate.bitDepth) details.push("\u{1F3A8} " + candidate.bitDepth + " bit");
+  if (candidate && candidate.bitrateMbps) details.push("\u26A1 " + Number(candidate.bitrateMbps).toFixed(1) + " Mbps");
+  if (candidate && candidate.durationMinutes) details.push("\u23F1 " + Math.round(candidate.durationMinutes) + " dk");
+  if (candidate && candidate.audioChannels) details.push("\u{1F50A} " + candidate.audioChannels);
+  if (candidate && candidate.subtitles && candidate.subtitles.length) details.push("\u{1F4AC} Altyaz\u0131 " + candidate.subtitles.length);
+  return details;
+}
+function formatRichStreamTitle(provider, quality, format, audio, language, media, candidate) {
   var filmLine = media && media.title ? "\u{1F3AC} " + media.title + (media.year ? " \xB7 " + media.year : "") : "\u{1F3AC} TMDB " + (media && media.tmdbId || "");
-  return [
+  var lines = [
     provider + " | " + quality + " | " + format,
     filmLine,
     "\u{1F39E}\uFE0F " + quality + " \xB7 " + format + " | \u{1F3A7} " + audio,
     "\u{1F310} " + provider + " \xB7 " + language
-  ].join("\n");
+  ];
+  var details = verifiedCandidateDetails(candidate);
+  if (details.length) lines.push(details.join(" \xB7 "));
+  return lines.join("\n");
 }
 function extractCandidates(media, season, episode) {
   return __async(this, null, function* () {

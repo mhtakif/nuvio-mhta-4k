@@ -84,11 +84,14 @@ function getStreams(tmdbId, mediaType, season, episode) {
       };
       if (height < MIN_HEIGHT) continue;
       var quality = height >= 2160 ? "4K" : height + "p";
+      var sourceLabel = source.provider || source.label || source.name || "Purstream";
+      var sourceInfo = data.upstream && data.upstream.provider || "Purstream";
       var richTitle = [
         "CandleStream | " + quality + " | HLS VOD",
         "\u{1F3AC} " + (identity.title || "TMDB " + tmdbId) + (identity.year ? " \xB7 " + identity.year : ""),
         "\u{1F39E}\uFE0F " + quality + " \xB7 HLS VOD | \u{1F3A7} " + (source.language || "Original"),
-        "\u{1F310} CandleStream \xB7 NUVIO"
+        "\u{1F310} CandleStream \xB7 " + sourceInfo,
+        "\u{1F6F0}\uFE0F " + sourceLabel + " \xB7 \u{1F4E6} HLS/VOD"
       ].join("\n");
       out.push({
         name: "\u{1F7E2} CandleStream | " + quality + " | \u{1F310} HLS VOD",

@@ -57,11 +57,14 @@ function getStreams(tmdbId, mediaType, season, episode) {
         var height = Number(item && (item.height || String(item.quality || "").replace(/[^\d]/g, ""))) || 0;
         if (!item || !item.url || height < MIN_HEIGHT) continue;
         var quality = height >= 2160 ? "4K" : height + "p";
+        var codec = item.codec ? String(item.codec).toUpperCase() : "";
+        var server = providers[i].provider || providers[i].name || providers[i].server || "Zelos";
         var richTitle = [
           "SvStream | " + quality + " | HLS",
           "\u{1F3AC} " + identity.title + (identity.year ? " \xB7 " + identity.year : ""),
-          "\u{1F39E}\uFE0F " + quality + " \xB7 " + (item.codec || "H264") + " HLS | \u{1F3A7} G\xF6m\xFCl\xFC Ses",
-          "\u{1F310} SvStream \xB7 NUVIO"
+          "\u{1F39E}\uFE0F " + quality + (codec ? " \xB7 " + codec : "") + " \xB7 HLS | \u{1F3A7} " + (item.language || item.lang || "Original"),
+          "\u{1F310} SvStream \xB7 " + server,
+          "\u{1F6F0}\uFE0F " + server + (subtitles.length ? " \xB7 \u{1F4AC} Altyaz\u0131 " + subtitles.length : "")
         ].join("\n");
         out.push({
           name: "\u{1F7E2} SvStream | " + quality + " | \u{1F310} HLS",

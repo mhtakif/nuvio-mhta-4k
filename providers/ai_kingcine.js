@@ -85,7 +85,8 @@ function getStreams(tmdbId, mediaType, season, episode) {
         "King Cine | 4K | HLS VOD",
         "\u{1F3AC} " + identity.title + (identity.year ? " \xB7 " + identity.year : ""),
         "\u{1F39E}\uFE0F 4K \xB7 HLS VOD | \u{1F3A7} " + audioLabel + " \xB7 " + server,
-        "\u{1F310} King Cine \xB7 MHTA DINAMIK RESOLVER"
+        "\u{1F310} King Cine \xB7 MHTA DINAMIK RESOLVER",
+        "\u{1F6F0}\uFE0F " + String(source.name || "King Cine").replace(/\s+/g, " ").trim() + (source.title ? " \xB7 \u2139\uFE0F " + String(source.title).split("\n").filter(Boolean).slice(-2).join(" | ") : "") + (source.subtitles && source.subtitles.length ? " \xB7 \u{1F4AC} Altyaz\u0131 " + source.subtitles.length : "")
       ].join("\n");
       out.push({
         name: "\u{1F7E2} King Cine | 4K | \u{1F310} HLS VOD",

@@ -100,7 +100,8 @@ function getStreams(tmdbId, mediaType, season, episode) {
           "ThugTV Film 4K | 4K | HEVC HLS",
           "\u{1F3AC} " + identity.title + (identity.year ? " \xB7 " + identity.year : ""),
           "\u{1F39E}\uFE0F 4K \xB7 HEVC HLS VOD | \u{1F3A7} Ayr\u0131 Ses",
-          "\u{1F310} ThugTV \xB7 YALNIZ F\u0130LM"
+          "\u{1F310} ThugTV \xB7 YALNIZ F\u0130LM",
+          "\u{1F6F0}\uFE0F " + (resolved.name || source.name || "MovieBox") + ((resolved.subtitles || source.subtitles || []).length ? " \xB7 \u{1F4AC} Altyaz\u0131 " + (resolved.subtitles || source.subtitles || []).length : "")
         ].join("\n");
         out.push({
           name: "\u{1F7E2} ThugTV Film 4K | 4K | \u{1F310} HLS",
