@@ -1,14 +1,14 @@
 {
   "name": "MHTA Kaynaklari",
-  "version": "1.0.20261220.203511",
+  "version": "1.0.20261220.204126",
   "description": "MHTA ile uretilen Nuvio TV yerel eklentisi",
   "author": "MHTA",
   "scrapers": [
     {
       "id": "mhta-4k-111477",
       "name": "MHTA · 111477",
-      "description": "111477 (>1080p (1440p/1920p/4K) · Nuvio 99/100)",
-      "version": "1.0.20261220.203511",
+      "description": "111477 (Yalnizca 4K · Nuvio 99/100)",
+      "version": "1.0.20261220.204126",
       "filename": "providers/mhta_4k_111477.js",
       "supportedTypes": [
         "movie",
@@ -22,8 +22,8 @@
     {
       "id": "mhta-4k-flyflix",
       "name": "MHTA · Flyflix",
-      "description": "Flyflix (>1080p (1440p/1920p/4K) · Nuvio 0/100)",
-      "version": "1.0.20261220.203511",
+      "description": "Flyflix (Yalnizca 4K · Nuvio 0/100)",
+      "version": "1.0.20261220.204126",
       "filename": "providers/mhta_4k_flyflix.js",
       "supportedTypes": [
         "movie",
@@ -37,8 +37,8 @@
     {
       "id": "mhta-4k-sweetfox",
       "name": "MHTA · SweetFox",
-      "description": "SweetFox (>1080p (1440p/1920p/4K))",
-      "version": "1.0.20261220.203511",
+      "description": "SweetFox (Yalnizca 4K)",
+      "version": "1.0.20261220.204126",
       "filename": "providers/mhta_4k_sweetfox.js",
       "supportedTypes": [
         "movie",
@@ -52,8 +52,8 @@
     {
       "id": "mhta-4k-bikiniflix",
       "name": "MHTA · Bikiniflix",
-      "description": "Bikiniflix (>1080p (1440p/1920p/4K))",
-      "version": "1.0.20261220.203511",
+      "description": "Bikiniflix (Yalnizca 4K)",
+      "version": "1.0.20261220.204126",
       "filename": "providers/mhta_4k_bikiniflix.js",
       "supportedTypes": [
         "movie",
@@ -68,7 +68,7 @@
       "id": "mhta-ai-cuebox",
       "name": "MHTA · Cuebox",
       "description": "Cuebox (Yerel AI · 4K (3840x2160) · Gömülü)",
-      "version": "1.0.20261220.203511",
+      "version": "1.0.20261220.204126",
       "filename": "providers/ai_cuebox.js",
       "supportedTypes": [
         "movie",
@@ -83,7 +83,7 @@
       "id": "mhta-ai-svstream",
       "name": "MHTA · SvStream 4K",
       "description": "SvStream 4K (Yerel AI · 4K (3840x2160, film+TV) · HLS / gömülü)",
-      "version": "1.0.20261220.203511",
+      "version": "1.0.20261220.204126",
       "filename": "providers/ai_svstream.js",
       "supportedTypes": [
         "movie",
@@ -98,7 +98,7 @@
       "id": "mhta-ai-candlestream",
       "name": "MHTA · CandleStream 4K",
       "description": "CandleStream 4K (Yerel AI · 4K (3840x2160, film+TV) · HLS / VOD)",
-      "version": "1.0.20261220.203511",
+      "version": "1.0.20261220.204126",
       "filename": "providers/ai_candlestream.js",
       "supportedTypes": [
         "movie",
@@ -113,7 +113,7 @@
       "id": "mhta-ai-thugtv-film4k",
       "name": "MHTA · ThugTV Film 4K",
       "description": "ThugTV Film 4K (Yerel AI · 4K (3840x2160, yalnız film) · Ayrı HLS ses/video)",
-      "version": "1.0.20261220.203511",
+      "version": "1.0.20261220.204126",
       "filename": "providers/ai_thugtv_film4k.js",
       "supportedTypes": [
         "movie"
@@ -127,8 +127,23 @@
       "id": "mhta-ai-kingcine",
       "name": "MHTA · King Cine 4K",
       "description": "King Cine 4K (Yerel AI · 4K (film+TV; ölçülmüş içerikler) · Ayrı/dual HLS ses)",
-      "version": "1.0.20261220.203511",
+      "version": "1.0.20261220.204126",
       "filename": "providers/ai_kingcine.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "mhta-ai-pencarimovie",
+      "name": "MHTA · PencariMovie",
+      "description": "PencariMovie (Manifest Adapter · 4K (3840x2160) · Gömülü)",
+      "version": "1.0.20261220.204126",
+      "filename": "providers/ai_pencarimovie.js",
       "supportedTypes": [
         "movie",
         "tv"
