@@ -143,14 +143,19 @@ function parseCodecHdrTags(codecs, vRange) {
   }
   return tags;
 }
-function formatStreamTitle(provider, qTag, resLabel, bw, codecs, vRange, lang, extraTag) {
-  var parts = [provider, qTag || "4K", resLabel || qTag || "2160p"];
-  if (extraTag) parts.push(extraTag);
-  if (bw > 0) parts.push((bw / 1e6).toFixed(1) + " Mbps");
+function formatStreamTitle(provider, qTag, resLabel, bw, codecs, vRange, lang, extraTag, media) {
+  var mediaTitle = media && media.title ? media.title : "";
+  var mediaYear = media && media.year ? media.year : null;
   var ch = parseCodecHdrTags(codecs, vRange);
-  for (var i = 0; i < ch.length; i++) parts.push(ch[i]);
-  parts.push(String(lang || "en").toUpperCase());
-  return parts.join(" \xB7 ");
+  var audio = /mkv|mp4|gömülü/i.test(extraTag || "") ? "G\xF6m\xFCl\xFC Ses" : /hls/i.test(extraTag || "") ? "HLS" : "Ses";
+  var tech = [resLabel || qTag || "4K"].concat(ch);
+  if (bw > 0) tech.push((bw / 1e6).toFixed(1) + " Mbps");
+  return [
+    (provider || "FMHY") + " | " + (qTag || "4K") + " | " + (extraTag || "Ak\u0131\u015F"),
+    mediaTitle ? "\u{1F3AC} " + mediaTitle + (mediaYear ? " \xB7 " + mediaYear : "") : "\u{1F3AC} TMDB " + (media && media.tmdbId || ""),
+    "\u{1F39E}\uFE0F " + tech.join(" \xB7 ") + " | \u{1F3A7} " + audio,
+    "\u{1F310} " + (provider || "FMHY") + " \xB7 " + String(lang || "en").toUpperCase()
+  ].join("\n");
 }
 function parseDeclaredHeight(q) {
   var s = String(q || "").toLowerCase();
@@ -165,7 +170,7 @@ function qualityBadge(w, h) {
   if (h >= 1440 || w >= 2500) return "2K";
   return h > 0 ? h + "p" : "HD";
 }
-function verifyAndKeep4k(candidate, isMovie) {
+function verifyAndKeep4k(candidate, isMovie, media) {
   return __async(this, null, function* () {
     if (!candidate || !candidate.url) return null;
     var declH = parseDeclaredHeight(candidate.declaredQuality);
@@ -179,9 +184,12 @@ function verifyAndKeep4k(candidate, isMovie) {
       var qTag = qualityBadge(candidate.knownW || 0, declH);
       var rLbl = candidate.knownW && candidate.knownH ? candidate.knownW + "x" + candidate.knownH : declH + "p";
       var cTag = candidate.containerTag || "MKV/MP4";
+      var richDirectTitle = formatStreamTitle(candidate.provider, qTag, rLbl, candidate.knownBw || 0, candidate.knownCodec || "", candidate.knownHdr || "", candidate.language, cTag + " \xB7 G\xF6m\xFCl\xFC Ses", media);
       return {
-        name: (candidate.provider || "FMHY") + " \xB7 " + cTag + " (G\xF6m\xFCl\xFC Ses)",
-        title: formatStreamTitle(candidate.provider, qTag, rLbl, candidate.knownBw || 0, candidate.knownCodec || "", candidate.knownHdr || "", candidate.language, cTag + " \xB7 G\xF6m\xFCl\xFC Ses"),
+        name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag + " | \u{1F310} " + cTag,
+        title: richDirectTitle,
+        description: richDirectTitle,
+        size: richDirectTitle,
         url: candidate.url,
         quality: qTag,
         type: "direct",
@@ -196,9 +204,12 @@ function verifyAndKeep4k(candidate, isMovie) {
     if (candidate.skipMasterFetch && declH >= MIN_HEIGHT) {
       var qTagFast = qualityBadge(candidate.knownW || 0, declH);
       var rLblFast = candidate.knownW && candidate.knownH ? candidate.knownW + "x" + candidate.knownH : declH + "p";
+      var richFastTitle = formatStreamTitle(candidate.provider, qTagFast, rLblFast, candidate.knownBw || 0, candidate.knownCodec || "", candidate.knownHdr || "", candidate.language, "HLS", media);
       return {
-        name: (candidate.provider || "FMHY") + " \xB7 HLS",
-        title: formatStreamTitle(candidate.provider, qTagFast, rLblFast, candidate.knownBw || 0, candidate.knownCodec || "", candidate.knownHdr || "", candidate.language, "HLS"),
+        name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTagFast + " | \u{1F310} HLS",
+        title: richFastTitle,
+        description: richFastTitle,
+        size: richFastTitle,
         url: candidate.url,
         quality: qTagFast,
         type: "hls",
@@ -266,9 +277,12 @@ function verifyAndKeep4k(candidate, isMovie) {
         var qTag2 = qualityBadge(bestW, bestH);
         var resLabel = bestW > 0 && bestH > 0 ? bestW + "x" + bestH : qTag2;
         var finalPlayUrl = hasExternalAudio ? masterUrl : bestUrl;
+        var richHlsTitle = formatStreamTitle(candidate.provider, qTag2, resLabel, bestBw, bestCodecs, bestVr, candidate.language, hasExternalAudio ? "HLS \xB7 Ayr\u0131 Ses" : "HLS \xB7 G\xF6m\xFCl\xFC Ses", media);
         return {
-          name: (candidate.provider || "FMHY") + (hasExternalAudio ? " \xB7 HLS" : " \xB7 HLS (G\xF6m\xFCl\xFC Ses)"),
-          title: formatStreamTitle(candidate.provider, qTag2, resLabel, bestBw, bestCodecs, bestVr, candidate.language, hasExternalAudio ? "HLS" : "HLS \xB7 G\xF6m\xFCl\xFC Ses"),
+          name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag2 + " | \u{1F310} HLS",
+          title: richHlsTitle,
+          description: richHlsTitle,
+          size: richHlsTitle,
           url: finalPlayUrl,
           quality: qTag2,
           type: "hls",
@@ -292,9 +306,12 @@ function verifyAndKeep4k(candidate, isMovie) {
           if (cnt > 0 && tot < 1200) return null;
         }
         var qTag3 = qualityBadge(0, declH);
+        var richSingleHlsTitle = formatStreamTitle(candidate.provider, qTag3, declH + "p", 0, "", "", candidate.language, "HLS", media);
         return {
-          name: candidate.provider ? "FMHY \xB7 " + candidate.provider : "FMHY",
-          title: formatStreamTitle(candidate.provider, qTag3, declH + "p", 0, "", "", candidate.language, "HLS"),
+          name: "\u{1F7E2} " + (candidate.provider || "FMHY") + " | " + qTag3 + " | \u{1F310} HLS",
+          title: richSingleHlsTitle,
+          description: richSingleHlsTitle,
+          size: richSingleHlsTitle,
           url: activeUrl,
           quality: qTag3,
           type: "hls",
@@ -513,14 +530,7 @@ function runSource(src, media, season, episode) {
   });
 }
 function needsTmdbLookup(sources) {
-  var idOnlyFams = { cinevu: 1, arrowtv: 1, "sixty-seven-movies": 1, flyflix: 1, atlantic: 1, greybox: 1, cinrift: 1, anicine: 1, vidy: 1 };
-  for (var i = 0; i < sources.length; i++) {
-    var s = sources[i];
-    if (s.needsTmdbTitle === false) continue;
-    if (s.needsTmdbTitle === true) return true;
-    if (!idOnlyFams[s.family]) return true;
-  }
-  return false;
+  return true;
 }
 function getStreams(tmdbId, mediaType, season, episode) {
   return __async(this, null, function* () {
@@ -538,7 +548,7 @@ function getStreams(tmdbId, mediaType, season, episode) {
       }
     });
     var verified = yield allSettled(allCandidates.slice(0, 16).map(function(c) {
-      return withTimeout(verifyAndKeep4k(c, isMovie), 6500, c.provider);
+      return withTimeout(verifyAndKeep4k(c, isMovie, media), 6500, c.provider);
     }));
     var seen = {};
     var finalStreams = [];

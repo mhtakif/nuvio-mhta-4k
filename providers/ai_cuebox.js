@@ -95,7 +95,7 @@ function qualityBadge(w, h) {
   if (h >= 1440 || w >= 2500) return "2K";
   return h > 0 ? h + "p" : "HD";
 }
-function verifyAndFormat(candidate, isMovie) {
+function verifyAndFormat(candidate, isMovie, media) {
   return __async(this, null, function* () {
     if (!candidate || !candidate.url) return null;
     var hdrs = Object.assign({ "User-Agent": CHROME_UA }, candidate.headers || {});
@@ -108,9 +108,12 @@ function verifyAndFormat(candidate, isMovie) {
       if (declH > 0 && declH < MIN_HEIGHT) return null;
       var qTag = qualityBadge(0, declH || 2160);
       var cTag = candidate.containerTag || "MKV";
+      var richTitle = formatRichStreamTitle(PROVIDER_NAME, qTag, cTag, "G\xF6m\xFCl\xFC Ses", "EN", media);
       return {
-        name: PROVIDER_NAME + " \xB7 " + cTag + " (G\xF6m\xFCl\xFC Ses)",
-        title: PROVIDER_NAME + " \xB7 " + qTag + " \xB7 " + cTag + " \xB7 G\xF6m\xFCl\xFC Ses \xB7 EN",
+        name: "\u{1F7E2} " + PROVIDER_NAME + " | " + qTag + " | \u{1F310} " + cTag,
+        title: richTitle,
+        description: richTitle,
+        size: richTitle,
         url: candidate.url,
         quality: qTag,
         type: "direct",
@@ -159,9 +162,12 @@ function verifyAndFormat(candidate, isMovie) {
       if (isMaster) {
         if (!bestUrl) return null;
         var q2 = qualityBadge(bestW, bestH);
+        var richTitle = formatRichStreamTitle(PROVIDER_NAME, q2, bestW + "x" + bestH + " \xB7 HLS", hasExtAudio ? "Ayr\u0131 Ses" : "G\xF6m\xFCl\xFC Ses", "EN", media);
         return {
-          name: PROVIDER_NAME + (hasExtAudio ? " \xB7 HLS" : " \xB7 HLS (G\xF6m\xFCl\xFC Ses)"),
-          title: PROVIDER_NAME + " \xB7 " + q2 + " \xB7 " + bestW + "x" + bestH + " \xB7 HLS \xB7 EN",
+          name: "\u{1F7E2} " + PROVIDER_NAME + " | " + q2 + " | \u{1F310} HLS",
+          title: richTitle,
+          description: richTitle,
+          size: richTitle,
           url: hasExtAudio ? masterUrl : bestUrl,
           quality: q2,
           type: "hls",
@@ -185,9 +191,12 @@ function verifyAndFormat(candidate, isMovie) {
           if (cnt > 0 && tot < 1200) return null;
         }
         var q3 = qualityBadge(0, declH);
+        var richTitle = formatRichStreamTitle(PROVIDER_NAME, q3, q3 + " \xB7 HLS", "Ses", "EN", media);
         return {
-          name: PROVIDER_NAME + " \xB7 HLS",
-          title: PROVIDER_NAME + " \xB7 " + q3 + " \xB7 HLS \xB7 EN",
+          name: "\u{1F7E2} " + PROVIDER_NAME + " | " + q3 + " | \u{1F310} HLS",
+          title: richTitle,
+          description: richTitle,
+          size: richTitle,
           url: masterUrl,
           quality: q3,
           type: "hls",
@@ -204,6 +213,15 @@ function verifyAndFormat(candidate, isMovie) {
     }
     return null;
   });
+}
+function formatRichStreamTitle(provider, quality, format, audio, language, media) {
+  var filmLine = media && media.title ? "\u{1F3AC} " + media.title + (media.year ? " \xB7 " + media.year : "") : "\u{1F3AC} TMDB " + (media && media.tmdbId || "");
+  return [
+    provider + " | " + quality + " | " + format,
+    filmLine,
+    "\u{1F39E}\uFE0F " + quality + " \xB7 " + format + " | \u{1F3A7} " + audio,
+    "\u{1F310} " + provider + " \xB7 " + language
+  ].join("\n");
 }
 function extractCandidates(media, season, episode) {
   return __async(this, null, function* () {
@@ -233,7 +251,7 @@ function extractCandidates(media, season, episode) {
 function getStreams(tmdbId, mediaType, season, episode) {
   return __async(this, null, function* () {
     var type = mediaType === "movie" ? "movie" : "tv";
-    var media = NEEDS_TMDB ? yield fetchMediaIdentity(tmdbId, type) : { tmdbId: Number(tmdbId), imdbId: null, title: "", year: null, type };
+    var media = yield fetchMediaIdentity(tmdbId, type);
     var cands = [];
     try {
       cands = yield extractCandidates(media, season || 1, episode || 1);
@@ -243,7 +261,7 @@ function getStreams(tmdbId, mediaType, season, episode) {
     if (!Array.isArray(cands) || cands.length === 0) return [];
     var isMovie = media.type === "movie";
     var verified = yield allSettled(cands.slice(0, 12).map(function(c) {
-      return verifyAndFormat(c, isMovie);
+      return verifyAndFormat(c, isMovie, media);
     }));
     var seen = {}, out = [];
     verified.forEach(function(v) {

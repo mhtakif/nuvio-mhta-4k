@@ -1,6 +1,6 @@
 {
   "name": "FMHY 4K Kaynaklari",
-  "version": "1.0.20261218.214916",
+  "version": "1.0.20261220.143746",
   "description": "FMHY 4K Tarayici ile uretilen Nuvio TV yerel eklentisi",
   "author": "FMHY 4K Tarayici",
   "scrapers": [
@@ -8,7 +8,7 @@
       "id": "fmhy-4k-111477",
       "name": "FMHY 4K · 111477",
       "description": "111477 (>1080p (1440p/1920p/4K) · Nuvio 99/100)",
-      "version": "1.0.20261218.214916",
+      "version": "1.0.20261220.143746",
       "filename": "providers/fmhy_4k_111477.js",
       "supportedTypes": [
         "movie",
@@ -23,7 +23,7 @@
       "id": "fmhy-4k-arrowtv",
       "name": "FMHY 4K · ArrowTV",
       "description": "ArrowTV (>1080p (1440p/1920p/4K) · Nuvio 0/100)",
-      "version": "1.0.20261218.214916",
+      "version": "1.0.20261220.143746",
       "filename": "providers/fmhy_4k_arrowtv.js",
       "supportedTypes": [
         "movie",
@@ -38,7 +38,7 @@
       "id": "fmhy-4k-flyflix",
       "name": "FMHY 4K · Flyflix",
       "description": "Flyflix (>1080p (1440p/1920p/4K) · Nuvio 0/100)",
-      "version": "1.0.20261218.214916",
+      "version": "1.0.20261220.143746",
       "filename": "providers/fmhy_4k_flyflix.js",
       "supportedTypes": [
         "movie",
@@ -53,7 +53,7 @@
       "id": "fmhy-4k-sweetfox",
       "name": "FMHY 4K · SweetFox",
       "description": "SweetFox (>1080p (1440p/1920p/4K))",
-      "version": "1.0.20261218.214916",
+      "version": "1.0.20261220.143746",
       "filename": "providers/fmhy_4k_sweetfox.js",
       "supportedTypes": [
         "movie",
@@ -68,7 +68,7 @@
       "id": "fmhy-ai-cuebox",
       "name": "FMHY AI · Cuebox",
       "description": "Cuebox (Yerel AI · 4K (3840x2160) · Gömülü)",
-      "version": "1.0.20261218.214916",
+      "version": "1.0.20261220.143746",
       "filename": "providers/ai_cuebox.js",
       "supportedTypes": [
         "movie",
