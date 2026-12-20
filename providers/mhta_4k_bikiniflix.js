@@ -39,7 +39,7 @@ var ACTIVE_SOURCES = [
     "latencyMs": 761
   }
 ];
-var MIN_HEIGHT = 1440;
+var MIN_HEIGHT = 2160;
 var CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 var PUBLIC_TMDB_FALLBACK = "439c478a771f35c05022f9feabcca01c";
 function getTmdbKey() {
